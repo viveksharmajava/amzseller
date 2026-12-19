@@ -1,0 +1,49 @@
+# amzseller — Artifact Registry image from .github/workflows/deploy-backend.yml
+# Image: asia-south1-docker.pkg.dev/project-e351ea0a-f825-4e53-b5f/ecommerce-apps/amzseller-service:latest
+#
+# One-time auth (if needed):
+#   gcloud auth configure-docker asia-south1-docker.pkg.dev
+#
+# Replace REPLACE_ME_* with real values before running.
+# Env vars map to application-prod.properties:
+#   AMAZON_CLIENT_ID        -> amazon.spapi.client-id
+#   AMAZON_CLIENT_SECRET    -> amazon.spapi.client-secret
+#   AMAZON_APPLICATION_ID   -> amazon.spapi.application-id
+#   AMAZON_REFRESH_TOKEN    -> amazon.spapi.refresh-token
+#   AMAZON_SELLER_ID        -> amazon.spapi.seller-id
+
+# --- Pull ---
+docker pull asia-south1-docker.pkg.dev/project-e351ea0a-f825-4e53-b5f/ecommerce-apps/amzseller-service:latest
+
+# --- Stop / remove previous container (optional) ---
+# docker stop amzseller
+# docker rm amzseller
+
+# --- Run (production profile is set in the image) ---
+docker run -d --name amzseller -p 8089:8089 --restart unless-stopped ^
+  -e AMAZON_CLIENT_ID=REPLACE_ME_CLIENT_ID ^
+  -e AMAZON_CLIENT_SECRET=REPLACE_ME_CLIENT_SECRET ^
+  -e AMAZON_APPLICATION_ID=REPLACE_ME_APPLICATION_ID ^
+  -e AMAZON_REFRESH_TOKEN=REPLACE_ME_REFRESH_TOKEN ^
+  -e AMAZON_SELLER_ID=REPLACE_ME_SELLER_ID ^
+  -e AMAZON_MARKETPLACE_ID=A21TJRUUN4KGV ^
+  -e AMAZON_SPAPI_ENDPOINT=https://sellingpartnerapi-eu.amazon.com ^
+  -e CORS_ALLOWED_ORIGINS=http://localhost:5173 ^
+  asia-south1-docker.pkg.dev/project-e351ea0a-f825-4e53-b5f/ecommerce-apps/amzseller-service:latest
+
+# Linux / macOS / Git Bash equivalent (use \ instead of ^):
+#
+# docker pull asia-south1-docker.pkg.dev/project-e351ea0a-f825-4e53-b5f/ecommerce-apps/amzseller-service:latest
+#
+# docker run -d --name amzseller -p 8089:8089 --restart unless-stopped \
+#   -e AMAZON_CLIENT_ID=REPLACE_ME_CLIENT_ID \
+#   -e AMAZON_CLIENT_SECRET=REPLACE_ME_CLIENT_SECRET \
+#   -e AMAZON_APPLICATION_ID=REPLACE_ME_APPLICATION_ID \
+#   -e AMAZON_REFRESH_TOKEN=REPLACE_ME_REFRESH_TOKEN \
+#   -e AMAZON_SELLER_ID=REPLACE_ME_SELLER_ID \
+#   -e AMAZON_MARKETPLACE_ID=A21TJRUUN4KGV \
+#   -e AMAZON_SPAPI_ENDPOINT=https://sellingpartnerapi-eu.amazon.com \
+#   -e CORS_ALLOWED_ORIGINS=http://localhost:5173 \
+#   asia-south1-docker.pkg.dev/project-e351ea0a-f825-4e53-b5f/ecommerce-apps/amzseller-service:latest
+#
+# Health check:  curl http://localhost:8089/amzseller/status
