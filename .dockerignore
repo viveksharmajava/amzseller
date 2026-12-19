@@ -1,0 +1,12 @@
+# Not needed at runtime — Dockerfile only copies target/*.jar
+.github/
+.git/
+.gitignore
+.gitattributes
+*.md
+src/
+pom.xml
+.idea/
+.vscode/
+*.iml
+*.log

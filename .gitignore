@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+.DS_Store
+
+# Local-only Amazon SP-API credentials — do not commit
+src/main/resources/application.properties
