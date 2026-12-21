@@ -23,6 +23,10 @@ public class AmazonListedProductDto {
     private BigDecimal listingPrice;
     private String listingPriceCurrency;
 
+    /** Maximum retail price (MRP) from purchasable_offer.maximum_retail_price (India). */
+    private BigDecimal maximumRetailPrice;
+    private String maximumRetailPriceCurrency;
+
     /** Competitive / Buy Box style price (getCompetitivePricing). */
     private BigDecimal competitivePrice;
     private String competitivePriceCurrency;
@@ -140,6 +144,22 @@ public class AmazonListedProductDto {
 
     public void setListingPriceCurrency(String listingPriceCurrency) {
         this.listingPriceCurrency = listingPriceCurrency;
+    }
+
+    public BigDecimal getMaximumRetailPrice() {
+        return maximumRetailPrice;
+    }
+
+    public void setMaximumRetailPrice(BigDecimal maximumRetailPrice) {
+        this.maximumRetailPrice = maximumRetailPrice;
+    }
+
+    public String getMaximumRetailPriceCurrency() {
+        return maximumRetailPriceCurrency;
+    }
+
+    public void setMaximumRetailPriceCurrency(String maximumRetailPriceCurrency) {
+        this.maximumRetailPriceCurrency = maximumRetailPriceCurrency;
     }
 
     public BigDecimal getCompetitivePrice() {

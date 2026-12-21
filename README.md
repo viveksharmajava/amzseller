@@ -60,18 +60,14 @@ Pushing to `main` runs `.github/workflows/deploy-backend.yml`, which builds the 
 
 Requires the repo secret `GCP_SA_KEY` (same as catalog / party).
 
-Example production run (image already uses `SPRING_PROFILES_ACTIVE=prod`):
+See `amz-docker.txt` for `docker pull` / `docker run` (replace `REPLACE_ME_*` before use).
+Image already uses `SPRING_PROFILES_ACTIVE=prod`. Pass at least:
 
-```bash
-docker run -d --name amzseller -p 8089:8089 \
-  -e AMAZON_CLIENT_ID=amzn1.application-oa2-client.... \
-  -e AMAZON_CLIENT_SECRET=... \
-  -e AMAZON_REFRESH_TOKEN=Atzr|... \
-  -e AMAZON_SELLER_ID=A........ \
-  -e AMAZON_APPLICATION_ID=amzn1.sp.solution.... \
-  -e CORS_ALLOWED_ORIGINS=https://your-catalog-admin.example \
-  asia-south1-docker.pkg.dev/project-e351ea0a-f825-4e53-b5f/ecommerce-apps/amzseller-service:latest
-```
+- `AMAZON_CLIENT_ID` → `amazon.spapi.client-id`
+- `AMAZON_CLIENT_SECRET` → `amazon.spapi.client-secret`
+- `AMAZON_APPLICATION_ID` → `amazon.spapi.application-id`
+
+(also `AMAZON_REFRESH_TOKEN`, `AMAZON_SELLER_ID`).
 
 ## Docs
 

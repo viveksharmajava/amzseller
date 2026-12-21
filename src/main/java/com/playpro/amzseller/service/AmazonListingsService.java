@@ -277,6 +277,7 @@ public class AmazonListingsService {
 
         // Your Price: listings offers[].price (prefer B2C), then purchasable_offer our_price value_with_tax
         applyListingPriceFromItem(dto, item);
+        applyMaximumRetailPriceFromItem(dto, item);
         return dto;
     }
 
@@ -288,6 +289,25 @@ public class AmazonListingsService {
         if (money != null) {
             dto.setListingPrice(money.amount);
             dto.setListingPriceCurrency(money.currency);
+        }
+    }
+
+    /**
+     * Parse attributes.purchasable_offer[].maximum_retail_price[].schedule[].value_with_tax
+     */
+    private static void applyMaximumRetailPriceFromItem(AmazonListedProductDto dto, JsonNode item) {
+        JsonNode purchasableOffers = item.path("attributes").path("purchasable_offer");
+        if (purchasableOffers == null || !purchasableOffers.isArray()) {
+            return;
+        }
+        for (JsonNode offer : purchasableOffers) {
+            String currency = firstText(offer.path("currency"), offer.path("CurrencyCode"), offer.path("currencyCode"));
+            MoneyFromNode mrp = extractScheduleValueWithTax(offer.path("maximum_retail_price"), currency);
+            if (mrp != null) {
+                dto.setMaximumRetailPrice(mrp.amount);
+                dto.setMaximumRetailPriceCurrency(mrp.currency);
+                return;
+            }
         }
     }
 
@@ -488,6 +508,10 @@ public class AmazonListingsService {
                 item.setCompetitiveBelongsToYou(false);
                 item.setCompetitiveSellerLabel("A_COMPETITOR");
             }
+            if (item.getMaximumRetailPrice() == null) {
+                item.setMaximumRetailPrice(new BigDecimal("1499.00"));
+                item.setMaximumRetailPriceCurrency("INR");
+            }
         }
 
         AmazonProductListResponse response = new AmazonProductListResponse();
@@ -558,6 +582,8 @@ public class AmazonListingsService {
         dto.setLastUpdatedDate("2026-12-17T00:00:00Z");
         dto.setListingPrice(new BigDecimal("1299.00"));
         dto.setListingPriceCurrency("INR");
+        dto.setMaximumRetailPrice(new BigDecimal("1499.00"));
+        dto.setMaximumRetailPriceCurrency("INR");
         dto.setCompetitivePrice(new BigDecimal("1249.00"));
         dto.setCompetitivePriceCurrency("INR");
         dto.setCompetitiveSellerId(properties.getSellerId());
